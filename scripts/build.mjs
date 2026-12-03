@@ -1,5 +1,27 @@
-import { cp, mkdir, copyFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve, dirname } from 'node:path';
 await mkdir('dist', { recursive: true });
-await copyFile('index.html', 'dist/index.html');
 await cp('src', 'dist/src', { recursive: true });
-console.log('Built static demo in dist/');
+// Tiny dependency-free bundler for this local ES-module graph. Produces a
+// self-contained HTML demo that can be opened without a local web server.
+const modules=new Map();
+async function bundle(file){
+ const full=resolve(file);if(modules.has(full))return modules.get(full).id;
+ const entry={id:modules.size,code:''};modules.set(full,entry);
+ let source=await readFile(full,'utf8');
+ const imports=[...source.matchAll(/^import\s+\{([^}]+)\}\s+from\s+['"]([^'"]+)['"];?\s*$/gm)];
+ for(const match of imports){const dep=await bundle(resolve(dirname(full),match[2]));source=source.replace(match[0],`const {${match[1]}} = __modules[${dep}];`);}
+ const exports=[...source.matchAll(/\bexport\s+(?:function|const|let)\s+(\w+)/g)].map(m=>m[1]);
+ source=source.replace(/\bexport\s+(?=function|const|let)/g,'');
+ entry.code=`__modules[${entry.id}] = (() => {\n${source}\nreturn {${exports.join(',')}};\n})();`;
+ return entry.id;
+}
+await bundle('src/app.mjs');
+const order=[];const seen=new Set();
+function visit(id){if(seen.has(id))return;seen.add(id);const entry=[...modules.values()].find(m=>m.id===id);for(const m of entry.code.matchAll(/= __modules\[(\d+)\]/g))visit(Number(m[1]));order.push(entry.code);}
+visit(0);
+const code=`const __modules = {};\n${order.join('\n')}`;
+const css=(await readFile('src/styles.css','utf8')).replace(/^@import\s+url\([^;]+;\s*/gm,'');
+const html=(await readFile('index.html','utf8')).replace('<link rel="stylesheet" href="./src/styles.css">',()=>`<style>${css}</style>`).replace('<script type="module" src="./src/app.mjs"></script>',()=>`<script type="module">${code.replace(/<\/script/gi,'<\\/script')}</script>`);
+await writeFile('dist/index.html',html,'utf8');
+console.log(`Built self-contained demo in dist/index.html (${modules.size} modules).`);
