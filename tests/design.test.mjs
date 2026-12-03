@@ -1,0 +1,76 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {createDemo} from './helpers/demo-harness.mjs';
+import {designOptions} from '../src/design.mjs';
+
+execFileSync(process.execPath,['scripts/build.mjs'],{cwd:new URL('..',import.meta.url)});
+
+test('comparison gallery opens each complete design and preserves real course links',async()=>{
+ const d=createDemo({hash:'#/designs'});
+ assert.equal(d.document.querySelectorAll('.design-option').length,4);
+ assert.match(d.text(),/\u84dd\u767d\u4e13\u4e1a\u5b66\u9662/,'Chinese names must survive Windows file encoding');
+ for(const option of designOptions){
+  await d.go('#/designs');await d.click(`[data-open-home][data-design="${option.id}"]`);
+  assert.equal(d.hash(),'#/');assert.ok(d.has(`.hero-${option.id}`));
+  assert.equal(d.document.documentElement.getAttribute('data-design'),option.id);
+  await d.click('.hero .actions a[href="#/courses"]');assert.equal(d.document.querySelectorAll('.course-card').length,4);
+ }
+});
+test('design and reading preferences survive route changes without changing learner state',async()=>{
+ const d=createDemo({session:'alex',hash:'#/courses'});const original=d.state();
+ await d.input('#course-search','liver');await d.click('[data-design="editorial"]');
+ assert.equal(d.find('#course-search').value,'liver');assert.equal(d.document.querySelectorAll('.course-card').length,1);
+ await d.click('[data-action="reading-toggle"]');
+ assert.equal(d.document.documentElement.getAttribute('data-reading'),'large');
+ assert.equal(d.find('[data-action="reading-toggle"]').getAttribute('aria-pressed'),'true');
+ await d.go('#/library');assert.equal(d.document.documentElement.getAttribute('data-design'),'editorial');
+ assert.equal(d.document.documentElement.getAttribute('data-reading'),'large');assert.deepEqual(d.state(),original);
+ await d.click('[data-action="reading-toggle"]');assert.equal(d.document.documentElement.getAttribute('data-reading'),'comfortable');
+});
+test('all four designs retain free-learner previews, locked lessons and return navigation',async()=>{
+ for(const option of designOptions){
+  const d=createDemo({session:'alex'});await d.click(`[data-design="${option.id}"]`);
+  await d.go('#/library');assert.ok(d.has('#locked-collection [data-action="buy-course"]'));
+  await d.go('#/learn/head-neck/connections');assert.match(d.find('#main').textContent,/Full lesson locked/);
+  await d.click('.video-overlay a[href="#/learn/head-neck/overview"]');assert.match(d.find('#main').textContent,/A space for the real lesson/);
+  await d.go('#/membership');await d.click('.breadcrumb a[href="#/library"]');assert.equal(d.hash(),'#/library');
+ }
+});
+test('design switching retains subscriber, purchaser and admin permissions',async()=>{
+ for(const option of designOptions){
+  for(const [session,course,expected] of [['jordan','head-neck/connections','A space for the real lesson'],['jordan','visceral-gerd/relationships','Full lesson locked'],['sam','visceral-gerd/relationships','A space for the real lesson']]){
+   const d=createDemo({session,hash:'#/learn/'+course});await d.click(`[data-design="${option.id}"]`);assert.match(d.find('#main').textContent,new RegExp(expected));
+  }
+  const d=createDemo({session:'admin',hash:'#/admin/courses'});await d.click(`[data-design="${option.id}"]`);
+  assert.ok(d.has('[data-action="admin-new-course"]'));assert.equal(d.state().session,'admin');
+ }
+});
+test('design and reading controls work with denied browser storage',async()=>{
+ const d=createDemo({blockedStorage:true});await d.click('[data-design="studio"]');await d.click('[data-action="reading-toggle"]');
+ assert.ok(d.has('.hero-studio'));assert.equal(d.document.documentElement.getAttribute('data-reading'),'large');
+ await d.go('#/designs');assert.equal(d.document.querySelectorAll('.design-option').length,4);
+});
+test('design exports are self-contained, with gallery entry and intact portraits',()=>{
+ const html=readFileSync(new URL('../Rouso_Design_Options.html',import.meta.url),'utf8');
+ assert.ok(html.includes('if(!location.hash)location.hash="#/designs"'));
+ assert.ok(!/<script[^>]+src=|<link[^>]+rel="stylesheet"|@import\s/.test(html));
+ assert.ok(!html.includes('./src/assets/rouso-katsaros.jpg'));
+ assert.ok(html.includes('data:image/jpeg;base64,'));
+});
+test('actual design CSS uses high-contrast text on white and soft reading surfaces',()=>{
+ const css=readFileSync(new URL('../src/design.css',import.meta.url),'utf8');
+ const luminance=hex=>hex.match(/[a-f\d]{2}/gi).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+ const contrast=(a,b)=>{const values=[luminance(a),luminance(b)].sort((x,y)=>y-x);return(values[0]+.05)/(values[1]+.05);};
+ const palettes=[...css.matchAll(/:root(?:\[data-design="[a-z]+"\])?\{([^}]+)\}/g)].map(m=>Object.fromEntries([...m[1].matchAll(/--(ink|muted|teal|paper|soft):(#\w{6})/g)].map(v=>[v[1],v[2]]))).filter(p=>p.ink);
+ assert.equal(palettes.length,4);
+ for(const palette of palettes){
+  for(const background of ['#ffffff',palette.paper,palette.soft]){
+   assert.ok(contrast(palette.ink,background)>=7,'primary text must meet 7:1');
+   assert.ok(contrast(palette.muted,background)>=4.5,'secondary text must meet 4.5:1');
+  }
+  assert.ok(contrast('#ffffff',palette.teal)>=4.5,'primary button text must meet 4.5:1');
+ }
+ assert.match(css,/:root\{font-size:112\.5%/);assert.match(css,/data-reading="large"\]\{font-size:125%/);
+});
