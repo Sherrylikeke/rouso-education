@@ -1,4 +1,4 @@
-/* Shared comparison chrome, independent of the five product designs. */
+/* Shared comparison chrome, independent of the six product designs. */
 .design-toolbar{background:#fff;color:#14243b;border-bottom:1px solid #b8c5d5;font-family:Arial,Helvetica,sans-serif;position:relative;z-index:25}
 .design-toolbar-inner{max-width:1376px;margin:auto;padding:10px 32px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .design-index{font-size:.889rem;font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
@@ -81,7 +81,7 @@
 }
 @media(max-width:640px){.design-toolbar-inner{padding:10px 16px;gap:8px 12px}
 .design-index{font-size:.833rem}
-.design-switches{order:3;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.design-switches{order:3;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .design-switches button{font-size:.889rem;min-height:44px}
 .reading-toggle{margin-left:auto}
 .design-gallery-head{padding:35px 0 22px}
@@ -106,3 +106,13 @@
 .option-classic .mini-art{background:#e8efeb;color:#527367;border-radius:55px 12px 12px 12px}
 .option-classic .mini-cta,.option-classic .design-option-content .btn{background:#217667}
 
+
+.design-gallery{background:#fff}
+
+.design-dot.classic-dark{background:#217667}
+.option-classic-dark .design-mini{background:#181a19;color:#e7efec}
+.option-classic-dark .mini-kicker{color:#8acdb9}
+.option-classic-dark .mini-hero h2{font-weight:600}
+.option-classic-dark .mini-hero h2 em{font-family:Georgia,serif;font-weight:400;color:#71baa6}
+.option-classic-dark .mini-art{background:#e8efeb;color:#527367;border-radius:55px 12px 12px 12px}
+.option-classic-dark .mini-cta,.option-classic-dark .design-option-content .btn{background:#217667}

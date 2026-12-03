@@ -1,0 +1,28 @@
+/* F follows the dark appearance in the user screenshot. Original typography,
+   layout, teal buttons and pale anatomy artwork remain; text is readable. */
+:root[data-design="classic-dark"]{--ink:#e7efec;--muted:#bdccc6;--line:#40534c;--paper:#222c28;--soft:#273f35;background:#181a19;color:#e7efec;color-scheme:dark}
+[data-design="classic-dark"] body{background:#181a19;color:var(--ink)}
+[data-design="classic-dark"] .hero h1 em{color:#71baa6}
+[data-design="classic-dark"] .eyebrow,[data-design="classic-dark"] .text-link{color:#8acdb9}
+[data-design="classic-dark"] .header{--ink:#16333b;--muted:#5d7075;--teal:#217667;--line:#dfe7e7;--soft:#e8f0ec;--navy:#102d35;background:#fff;color:#16333b;color-scheme:light}
+[data-design="classic-dark"] .header .eyebrow,[data-design="classic-dark"] .header .text-link{color:#217667}
+[data-design="classic-dark"] .nav-links.open{background:#fff}
+[data-design="classic-dark"] .art-caption{--ink:#16333b;--muted:#5d7075;--teal:#217667;background:#fff;color:#16333b;color-scheme:light}
+[data-design="classic-dark"] .btn.outline,[data-design="classic-dark"] .btn.light{background:#fff;color:#16333b}
+[data-design="classic-dark"] .course-card,[data-design="classic-dark"] .panel,[data-design="classic-dark"] .lesson-row,[data-design="classic-dark"] .profile-option,[data-design="classic-dark"] .dialog,[data-design="classic-dark"] .resource-row,[data-design="classic-dark"] .library-card,[data-design="classic-dark"] .admin-lesson-field{background:#222c28;color:var(--ink)}
+[data-design="classic-dark"] .tag{color:#16333b}
+[data-design="classic-dark"] .tag.green{color:#2c7157}
+[data-design="classic-dark"] .tag.blue-tag{color:#536585}
+[data-design="classic-dark"] .tag.gold{color:#826329}
+[data-design="classic-dark"] .chip{background:#222c28;color:var(--ink)}
+[data-design="classic-dark"] .chip.selected{background:#217667;color:#fff}
+[data-design="classic-dark"] .lesson-row.active{background:#254438}
+[data-design="classic-dark"] .plan.featured-plan{background:#19392f}
+[data-design="classic-dark"] .billing-toggle button.selected{background:#354c41;color:#fff}
+[data-design="classic-dark"] input,[data-design="classic-dark"] textarea,[data-design="classic-dark"] select{background:#222c28;color:var(--ink);border-color:#62776c;color-scheme:dark}
+[data-design="classic-dark"] input::placeholder,[data-design="classic-dark"] textarea::placeholder{color:#b5c7bd}
+[data-design="classic-dark"] .video-overlay .demo-pill{color:#d4e5df}
+[data-design="classic-dark"] .dialog .btn.ghost{color:var(--ink)}
+[data-design="classic-dark"] .demo-pill{background:#30473d;color:#b2e0d0}
+[data-design="classic-dark"] .profile-option:hover{background:#2b3d33}
+[data-design="classic-dark"] .form-error{color:#ffb6b6}
