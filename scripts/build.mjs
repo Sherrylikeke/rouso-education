@@ -26,8 +26,16 @@ const css=(await readFile('src/styles.css','utf8')).replace(/^@import[^\r\n]*(?:
 const adminCss=await readFile('src/admin.css','utf8');
 const designCss=await readFile('src/design.css','utf8');
 const reviewCss=await readFile('src/review.css','utf8');
-const html=(await readFile('index.html','utf8')).replace('<link rel="stylesheet" href="./src/styles.css">',()=>`<style>${css}</style>`).replace('<link rel="stylesheet" href="./src/admin.css">',()=>`<style>${adminCss}</style>`).replace('<link id="design-theme" rel="stylesheet" href="./src/design.css">',()=>`<style id="design-theme">${designCss}</style>`).replace('<link rel="stylesheet" href="./src/review.css">',()=>`<style>${reviewCss}</style>`).replace('<script type="module" src="./src/app.mjs"></script>',()=>`<script type="module">${code.replace(/<\/script/gi,'<\\/script')}</script>`);
+const originalDarkCss=await readFile('src/original-dark.css','utf8');
+const html=(await readFile('index.html','utf8')).replace('<link rel="stylesheet" href="./src/styles.css">',()=>`<style>${css}</style>`).replace('<link rel="stylesheet" href="./src/admin.css">',()=>`<style>${adminCss}</style>`).replace('<link id="design-theme" rel="stylesheet" href="./src/design.css">',()=>`<style id="design-theme">${designCss}</style>`).replace('<link rel="stylesheet" href="./src/review.css">',()=>`<style>${reviewCss}</style>`).replace('<link rel="stylesheet" href="./src/original-dark.css">',()=>`<style>${originalDarkCss}</style>`).replace('<script type="module" src="./src/app.mjs"></script>',()=>`<script type="module">${code.replace(/<\/script/gi,'<\\/script')}</script>`);
 await writeFile('dist/index.html',html,'utf8');
 await writeFile('Rouso_Demo.html',html,'utf8');
 await writeFile('Rouso_Design_Options.html',html.replace('<script type="module">','<script type="module">if(!location.hash)location.hash="#/designs";\n'),'utf8');
 console.log(`Built self-contained demo in dist/index.html (${modules.size} modules).`);
+
+const individualDesigns=[['A_Academy','academy'],['B_Studio','studio'],['C_Journal','editorial'],['D_Momentum','momentum'],['E_Original_Light','classic'],['F_Original_Dark','classic-dark']];
+for(const [name,design] of individualDesigns){
+ const variant=html.replace('<html lang="en">',`<html lang="en" data-initial-design="${design}">`);
+ await writeFile(`Rouso_Demo_${name}.html`,variant,'utf8');
+}
+console.log('Built six separate, self-contained design demos.');
