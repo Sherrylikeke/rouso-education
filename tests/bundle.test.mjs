@@ -22,6 +22,11 @@ test('single-file export contains no unresolved module or stylesheet loads',()=>
  assert.ok(!/<script[^>]+src=/.test(html));assert.ok(!/<link[^>]+rel="stylesheet"/.test(html));
  assert.ok(!/@import\s/.test(html));assert.ok(html.includes(':root{'));new vm.Script(code);
 });
+test('instructor portrait is embedded intact for the offline presentation',()=>{
+ const portrait=readFileSync(new URL('../src/assets/rouso-katsaros.jpg',import.meta.url));
+ assert.ok(code.includes(`data:image/jpeg;base64,${portrait.toString('base64')}`));
+ assert.ok(!code.includes('./src/assets/rouso-katsaros.jpg'),'offline export must not request a relative image');
+});
 for(const [path,text] of [['#/','A deeper understanding.'],['#/courses','Find your next connection.'],['#/resources','A good place to begin.'],['#/course/head-neck','What you will explore'],['#/learn/head-neck/overview','A space for the real lesson.'],['#/learn/head-neck/connections','Full lesson locked'],['#/membership','One course. Or a new rhythm.'],['#/library','A space for your learning.']]){
  test(`export initializes route ${path}`,()=>assert.ok(renderRoute(path).includes(text)));
 }

@@ -39,12 +39,24 @@ test('a locked chapter always has a visible direct route to its free preview',as
 test('header, footer, course and learning links lead to real pages for all sample roles',async()=>{
  for(const session of [null,'alex','jordan','sam','admin']){
   const d=createDemo({session});
-  for(const path of ['#/','#/courses','#/resources','#/library','#/membership','#/course/head-neck','#/learn/head-neck/overview','#/admin/overview']){
+  for(const path of ['#/','#/courses','#/resources','#/instructor','#/library','#/membership','#/course/head-neck','#/learn/head-neck/overview','#/admin/overview']){
    await d.go(path);
    const targets=[...new Set([...d.document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).filter(h=>h.startsWith('#/')))];
    for(const href of targets){await d.go(path);const a=[...d.document.querySelectorAll('a[href]')].find(a=>a.getAttribute('href')===href);await d.click(a);assert.equal(d.hash(),href);assert.ok(!d.find('#main').textContent.includes('Page not found.'),`${session} ${path} -> ${href}`);}
   }
  }
+});
+test('instructor introduction connects discovery, course trust, free previews and membership',async()=>{
+ const d=createDemo({session:'alex'});
+ await d.click('.instructor-intro a[href="#/instructor"]');assert.equal(d.hash(),'#/instructor');assert.match(d.document.title,/Meet Rouso/);
+ assert.match(d.find('#main').textContent,/Rouso Katsaros/);assert.ok(d.has('.instructor-portrait img[alt*="Rouso Katsaros"]'));
+ const sources=[...d.document.querySelectorAll('.profile-sources a')];assert.equal(sources.length,3);
+ for(const a of sources){assert.match(a.getAttribute('href'),/^https:\/\//);assert.equal(a.getAttribute('target'),'_blank');assert.match(a.getAttribute('rel'),/noopener/);}
+ await d.click('.instructor-hero a[href="#/courses"]');await d.click('.course-art[href="#/course/head-neck"]');
+ await d.click('.instructor-card a');assert.equal(d.hash(),'#/instructor');
+ await d.click('.instructor-learning a[href="#/course/neurovascular"]');await d.click('.panel a[href="#/learn/neurovascular/overview"]');assert.ok(d.has('[data-action="complete-lesson"]'));
+ await d.go('#/instructor');await d.click('.instructor-learning a[href="#/membership"]');await d.click('.breadcrumb a');assert.equal(d.hash(),'#/library');
+ await d.go('#/instructor');await d.click('.breadcrumb a');assert.equal(d.hash(),'#/courses');
 });
 test('catalog search, topic/access filtering and empty-state reset work',async()=>{
  const d=createDemo({hash:'#/courses'});await d.input('#course-search','liver');assert.equal(d.document.querySelectorAll('.course-card').length,1);
