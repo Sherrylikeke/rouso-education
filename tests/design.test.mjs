@@ -60,12 +60,12 @@ test('design exports are self-contained, with gallery entry and intact portraits
  assert.ok(!html.includes('./src/assets/rouso-katsaros.jpg'));
  assert.ok(html.includes('data:image/jpeg;base64,'));
 });
-test('actual design CSS uses high-contrast text on white and soft reading surfaces',()=>{
+test('A-D design CSS uses high-contrast text on white and soft reading surfaces',()=>{
  const css=readFileSync(new URL('../src/design.css',import.meta.url),'utf8');
  const luminance=hex=>hex.match(/[a-f\d]{2}/gi).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
  const contrast=(a,b)=>{const values=[luminance(a),luminance(b)].sort((x,y)=>y-x);return(values[0]+.05)/(values[1]+.05);};
  const palettes=[...css.matchAll(/:root(?:\[data-design="[a-z]+"\])?\{([^}]+)\}/g)].map(m=>Object.fromEntries([...m[1].matchAll(/--(ink|muted|teal|paper|soft):(#\w{6})/g)].map(v=>[v[1],v[2]]))).filter(p=>p.ink);
- assert.equal(palettes.length,5);
+ assert.equal(palettes.length,4);
  for(const palette of palettes){
   for(const background of ['#ffffff',palette.paper,palette.soft]){
    assert.ok(contrast(palette.ink,background)>=7,'primary text must meet 7:1');
@@ -74,4 +74,13 @@ test('actual design CSS uses high-contrast text on white and soft reading surfac
   assert.ok(contrast('#ffffff',palette.teal)>=4.5,'primary button text must meet 4.5:1');
  }
  assert.match(css,/:root\{font-size:112\.5%/);assert.match(css,/data-reading="large"\]\{font-size:125%/);
+});
+
+test('original choice uses the original stylesheet and hero without recoloring or resizing',async()=>{
+ const d=createDemo();await d.click('[data-design="classic"]');
+ assert.equal(d.find('#design-theme').getAttribute('media'),'not all');
+ assert.ok(d.has('.hero-classic h1 em'));assert.equal(d.find('.reading-toggle').disabled,true);
+ const css=d.document.querySelector('style').textContent;
+ assert.match(css,/--muted:#5d7075;--teal:#217667/);assert.match(css,/font-size:16px/);
+ await d.click('[data-design="academy"]');assert.equal(d.find('#design-theme').getAttribute('media'),'all');
 });
