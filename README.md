@@ -3,9 +3,9 @@
 Professional learning platform for Rouso Katsaros. Planning baseline: 2026-12-03.
 
 ## Status
-Interactive demonstration in development. Responsive home, searchable course library and course details are implemented. Account, learning and admin interactions follow in separate tasks. All authentication, upload and payment behavior is simulated. Repository: https://github.com/Sherrylikeke/rouso-education (public, changed by the owner).
+Interactive demonstration in development. Responsive home, course discovery/details, fictional accounts, learner library/progress and simulated membership/individual-course checkout are implemented. Admin interactions follow in a separate task. All authentication, upload and payment behavior is simulated. Repository: https://github.com/Sherrylikeke/rouso-education (public, changed by the owner).
 
-Run with Node.js 20+: `npm run dev` (http://127.0.0.1:4173), `npm run build` and `npm test`. No dependency installation is required. Browser ES modules were chosen for a lightweight, portable demo; the production stack remains a separate decision.
+Run with Node.js 20+: `npm run dev` (http://127.0.0.1:4173), `npm run build` and `npm test`. No dependency installation is required. The build produces a self-contained `dist/index.html` that can be opened directly for a presentation. Prices are TBD, videos/PDF viewer are placeholders and all account/payment state is browser-local. Browser visual validation is currently blocked by preview connectivity and file URL policy; unit/syntax/build checks pass. Browser ES modules were chosen for a lightweight, portable demo; the production stack remains a separate decision.
 
 ## Product direction
 Combine Coursera-style structured courses with Keep-inspired ongoing learning: short lessons, saved progress, new content and a personal learning library. Build a responsive website first, consider an installable PWA next, and assess a native app after real usage validates the need. Do not copy either product's branding or assets.
