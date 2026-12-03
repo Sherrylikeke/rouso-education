@@ -39,9 +39,9 @@ Updated 2026-12-03. Project context only; never store credentials/private member
 ## Remote checkpoints
 - Task 1: 12148f169389a07988efd4096fc088ea3a52f9f3 root, 4557b5eda7e51e8c0c40cfa3b567ca68f4ddaca6 src, b9f5bba6f9d05f9181e419762bed7099893c9875 scripts.
 - Task 2 synced via browser; latest verified docs commit 7212e83d4f69e56ac11a18b1821009f1af98b0bf. Read-back of src/learner.mjs confirmed remote contents.
-- Task 3 sync pending at this write: src/admin.mjs, src/admin.css, src/app.mjs; scripts/build.mjs; tests/bundle.test.mjs; root index.html, README.md, MEMORY.md, DEMO_GUIDE.md, Rouso_Demo.html. Existing access/store/learner/dialog modules and access/store tests synced in task 2.
+- Task 3 fully synchronized and verified in Chrome: 0a13c930c49aebf80d3fd2f9e7ae08601b79a8b1 (Admin source), d78f58267d2c9b92f9fe7f37ea5ab4405a147c2c (offline build), 6135845cc7de38359eb439182476dcf190f445f5 (bundle tests), 8b22858d8e66672c017a3a70541cc40d3fbb6c82 (root source/docs/standalone HTML). Remote Rouso_Demo.html presence verified. All task code and presentation files are on main.
 
 ## Next steps
-1. Finish task 3 commits, verify remote main and actual commit IDs, remind user compact is safe.
-2. Deliver standalone HTML; clearly state simulated functions and unverified browser/hosting. Do not present an unlaunched Site URL as available.
+1. Demo implementation and task commits complete; compact reminder delivered. All 51 tests pass. User-facing deliverable: Rouso_Demo.html at repo root; download/open in browser, Demo controls switches roles. No pending dev server.
+2. Await design/interaction feedback, or resume supported private hosting when connectivity permits. Clearly preserve simulation and unverified browser/hosting notes. Do not present an unlaunched URL as available.
 3. Obtain visual/interaction feedback, resolve supported preview/hosting access and validate desktop/mobile. User making code public did not authorize public website access.
