@@ -41,3 +41,13 @@ DOM simulation uses the official LinkeDOM worker build with a small local adapte
 85 automated tests now pass. Seven new checks cover the four-option gallery and entry buttons; design/reading switching while preserving search and learner state; locked previews and membership return paths in all four designs; subscriber/purchaser/admin access; unavailable storage; self-contained gallery export; and palette contrast values extracted from the actual CSS. The base paragraph colors exceed 7:1 on white/paper/soft theme surfaces, secondary colors exceed 4.5:1 and primary-button text exceeds 4.5:1. This is palette validation, not a whole-page accessibility certification.
 
 The test runner executes files sequentially to prevent concurrent builds of the same HTML export from racing. Supported HTTP readiness and Chrome preview attempts still time out; Codex preview handoff fails. Desktop/mobile layout and native-browser E2E remain unverified. See DESIGN_REVIEW.md for details and reference review.
+
+
+## Original teal option added (3 December 2026)
+
+The same 85 tests now exercise all five choices A-E, including E Original Teal. Gallery entry, route continuity, larger text, locked previews, membership returns and subscriber/purchaser/admin permission checks include the original design. Palette contrast checks include the fifth palette. The narrow-screen selector now has five columns. Browser visual verification remains subject to the recorded preview limitation.
+
+
+## Original-preservation clarification
+
+User clarified that E must preserve the original colors and design unchanged. E now uses the original base and admin styles and original hero markup; A-D theme overrides are disabled only for E. The neutral comparison controls are separated into src/review.css. All 86 tests pass, including a regression for returning from original styling to A-D. Palette contrast targets apply to the four redesigned themes; the original palette is preserved as requested. Browser visual QA remains unverified.
