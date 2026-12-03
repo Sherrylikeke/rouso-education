@@ -21,15 +21,22 @@ Updated: 2026-12-03. This is project context, not a secret store.
 - English-first demo, Chinese discussion/planning summary.
 - Responsive web first; PWA and native app later.
 - Clearly simulated auth/payment/upload/member states for demo; no real passwords or charges.
-- Private repository: https://github.com/Sherrylikeke/rouso-education
+- Public repository (changed by user): https://github.com/Sherrylikeke/rouso-education
 - Production stack and vendors remain proposals, not implemented or verified integrations.
 - Keep original teaching files and private email out of Git.
 
 ## Current status
-- Private GitHub repository created and verified in browser.
-- Planning documents prepared; no application code or deployed demo yet.
-- Shell clone failed because github.com DNS could not resolve. Browser GitHub remains available; use browser commits for documentation if necessary. Do not claim local Git sync or a deployment without verifying success.
-- Next task: build the scoped interactive demo after planning review. Use README acceptance criteria.
+- Task 1: responsive visual shell, home, course library/search/topic/access filters and course details implemented. Four original vector illustration themes; no original PDFs distributed.
+- Dependency-free browser ES modules selected for the presentation demo; production framework remains undecided. Run `npm run dev`, `npm run build` and `npm test`.
+- JavaScript syntax check and static build passed. Browser validation still pending.
+- Private Site registered: appgprj_6b1196ee808c8191a57f5816630a118b. Expected origin https://rouso-education-demo.sherrylikeke.chatgpt.site is NOT a verified deployment yet.
+- GitHub connector can access the now-public repository. Shell github.com DNS still fails. Use GitHub tree/commit/ref API with an expected-head lease to synchronize complete tasks; do not claim shell push.
+- Next: integrate tested entitlement logic and learner journeys, then admin and presentation QA.
+
+## Working cadence
+- User requests a commit and remote synchronization after every independent task, then a reminder that compact is safe.
+- Update this memory at each task boundary. Do not silently pause development after a compact reminder.
+- Parallel child session authorized. One child implemented access.mjs and 34 tests; parent integrates and commits.
 
 ## Open business decisions
 Brand, learner audience, video assets and rights, prices, subscription coverage, purchase duration, refund/grace-period policies, launch geography, publication cadence and expected usage.

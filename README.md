@@ -3,7 +3,9 @@
 Professional learning platform for Rouso Katsaros. Planning baseline: 2026-12-03.
 
 ## Status
-Planning only. No application, authentication, upload service or payment integration has been implemented. The immediate deliverable is an interactive demonstration, followed by a production MVP. Repository: https://github.com/Sherrylikeke/rouso-education (private).
+Interactive demonstration in development. Responsive home, searchable course library and course details are implemented. Account, learning and admin interactions follow in separate tasks. All authentication, upload and payment behavior is simulated. Repository: https://github.com/Sherrylikeke/rouso-education (public, changed by the owner).
+
+Run with Node.js 20+: `npm run dev` (http://127.0.0.1:4173), `npm run build` and `npm test`. No dependency installation is required. Browser ES modules were chosen for a lightweight, portable demo; the production stack remains a separate decision.
 
 ## Product direction
 Combine Coursera-style structured courses with Keep-inspired ongoing learning: short lessons, saved progress, new content and a personal learning library. Build a responsive website first, consider an installable PWA next, and assess a native app after real usage validates the need. Do not copy either product's branding or assets.
