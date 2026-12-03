@@ -5,7 +5,7 @@ Professional learning platform for Rouso Katsaros. Planning baseline: 2026-12-03
 ## Status
 Interactive demonstration in development. Responsive home, course discovery/details, fictional accounts, learner library/progress and simulated membership/individual-course checkout are implemented. Admin course editing/publication, lesson/preview configuration, file metadata selection, member grants/revocation and activity history are implemented. All authentication, upload and payment behavior is simulated. Repository: https://github.com/Sherrylikeke/rouso-education (public, changed by the owner).
 
-Run with Node.js 20+: `npm run dev` (http://127.0.0.1:4173), `npm run build` and `npm test`. No dependency installation is required. The build produces a self-contained `dist/index.html` that can be opened directly for a presentation. Prices are TBD, videos/PDF viewer are placeholders and all account/payment state is browser-local. Browser visual validation is currently blocked by preview connectivity and file URL policy; 76 access/store/bundle-route/DOM-interaction tests and syntax/build checks pass. Browser ES modules were chosen for a lightweight, portable demo; the production stack remains a separate decision.
+Run with Node.js 20+: `npm run dev` (http://127.0.0.1:4173), `npm run build` and `npm test`. No dependency installation is required. The build produces a self-contained `dist/index.html` that can be opened directly for a presentation. Prices are TBD, videos/PDF viewer are placeholders and all account/payment state is browser-local. Browser visual validation is currently blocked by preview connectivity and file URL policy; 85 access/store/bundle-route/DOM-interaction/design tests and syntax/build checks pass. Browser ES modules were chosen for a lightweight, portable demo; the production stack remains a separate decision.
 
 ## Product direction
 Combine Coursera-style structured courses with Keep-inspired ongoing learning: short lessons, saved progress, new content and a personal learning library. Build a responsive website first, consider an installable PWA next, and assess a native app after real usage validates the need. Do not copy either product's branding or assets.
@@ -119,4 +119,11 @@ See UI_TEST_REPORT.md. Membership management has explicit return navigation and 
 
 ## Meet the instructor
 
-The homepage, course details and **Meet Rouso** page now introduce Rouso Katsaros using his public clinic biography and institutional records. The named clinic portrait is embedded in the standalone export. See INSTRUCTOR_SOURCES.md for evidence, date context and photo reuse status. The profile includes source links and routes into free learning, course discovery and membership. All 78 automated tests pass, including 26 DOM interaction scenarios; browser visual/mobile verification remains pending.
+The homepage, course details and **Meet Rouso** page now introduce Rouso Katsaros using his public clinic biography and institutional records. The named clinic portrait is embedded in the standalone export. See INSTRUCTOR_SOURCES.md for evidence, date context and photo reuse status. The profile includes source links and routes into free learning, course discovery and membership. All 85 automated tests pass, including the existing 26 DOM interaction scenarios and seven design checks; browser visual/mobile verification remains pending.
+
+
+## Compare four visual directions
+
+Open [Rouso_Design_Options.html](Rouso_Design_Options.html) in a browser to compare A Professional Academy, B Instructor Studio, C The Learning Journal and D Everyday Momentum. Each opens the complete working demo. The top comparison bar switches design on any route and offers a larger reading size. The default body size is normally 18px, rising to 20px with the reading control; browser font preferences remain respected. Text colors and course summaries are clearer, with no description line clamp. Design preference never changes course access or account state.
+
+See [DESIGN_REVIEW.md](DESIGN_REVIEW.md) for reference websites, design rationale, contrast calculations and verification limits. All 85 automated tests pass. Real browser rendering remains unverified because supported local preview requests time out. No hosted URL is claimed. The build now refreshes both standalone presentation files automatically.

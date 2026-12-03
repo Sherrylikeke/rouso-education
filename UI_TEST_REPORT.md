@@ -34,3 +34,10 @@ The first five regression tests were run against the old implementation and fail
 ## Limits
 
 DOM simulation uses the official LinkeDOM worker build with a small local adapter for routing/storage/forms/focus. This is not browser E2E automation or a layout renderer. Browser visual, actual mobile viewport, native file picker and browser validation checks remain pending: localhost connectivity is unavailable and file URL automation is blocked. No claim that every pixel/real-browser interaction has been validated.
+
+
+## Four-design readability review (3 December 2026)
+
+85 automated tests now pass. Seven new checks cover the four-option gallery and entry buttons; design/reading switching while preserving search and learner state; locked previews and membership return paths in all four designs; subscriber/purchaser/admin access; unavailable storage; self-contained gallery export; and palette contrast values extracted from the actual CSS. The base paragraph colors exceed 7:1 on white/paper/soft theme surfaces, secondary colors exceed 4.5:1 and primary-button text exceeds 4.5:1. This is palette validation, not a whole-page accessibility certification.
+
+The test runner executes files sequentially to prevent concurrent builds of the same HTML export from racing. Supported HTTP readiness and Chrome preview attempts still time out; Codex preview handoff fails. Desktop/mobile layout and native-browser E2E remain unverified. See DESIGN_REVIEW.md for details and reference review.

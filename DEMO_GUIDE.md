@@ -41,3 +41,8 @@ Unit tests verify access rules and the simulated account lifecycle. Syntax and b
 
 From the homepage, select **Meet Rouso & explore his background**, or use **Meet Rouso** in the header/footer. Show the portrait, education/practice/teaching background and linked public sources. Course details also link to this page through **About Rouso**. Follow **Explore a free lesson**, then return to the profile and choose **Explore membership** to demonstrate the journey from instructor credibility to trying and choosing learning access.
 
+
+
+## Design comparison
+
+For the four-option review, open Rouso_Design_Options.html. Choose A, B, C or D to enter the full demo. Use the top bar to compare the same page in each direction and the Aa control to increase reading size. Follow the course, instructor and membership journeys in your preferred design. Courses and account permissions are shared across all four directions. Return using the design-comparison link at the top. No final brand direction has been approved.
