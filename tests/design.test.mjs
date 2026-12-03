@@ -9,7 +9,8 @@ execFileSync(process.execPath,['scripts/build.mjs'],{cwd:new URL('..',import.met
 
 test('comparison gallery opens each complete design and preserves real course links',async()=>{
  const d=createDemo({hash:'#/designs'});
- assert.equal(d.document.querySelectorAll('.design-option').length,4);
+ assert.equal(d.document.querySelectorAll('.design-option').length,5);
+ assert.ok(d.has('[data-open-home][data-design="classic"]'),'original teal version must be selectable');
  assert.match(d.text(),/\u84dd\u767d\u4e13\u4e1a\u5b66\u9662/,'Chinese names must survive Windows file encoding');
  for(const option of designOptions){
   await d.go('#/designs');await d.click(`[data-open-home][data-design="${option.id}"]`);
@@ -29,7 +30,7 @@ test('design and reading preferences survive route changes without changing lear
  assert.equal(d.document.documentElement.getAttribute('data-reading'),'large');assert.deepEqual(d.state(),original);
  await d.click('[data-action="reading-toggle"]');assert.equal(d.document.documentElement.getAttribute('data-reading'),'comfortable');
 });
-test('all four designs retain free-learner previews, locked lessons and return navigation',async()=>{
+test('all five designs retain free-learner previews, locked lessons and return navigation',async()=>{
  for(const option of designOptions){
   const d=createDemo({session:'alex'});await d.click(`[data-design="${option.id}"]`);
   await d.go('#/library');assert.ok(d.has('#locked-collection [data-action="buy-course"]'));
@@ -50,7 +51,7 @@ test('design switching retains subscriber, purchaser and admin permissions',asyn
 test('design and reading controls work with denied browser storage',async()=>{
  const d=createDemo({blockedStorage:true});await d.click('[data-design="studio"]');await d.click('[data-action="reading-toggle"]');
  assert.ok(d.has('.hero-studio'));assert.equal(d.document.documentElement.getAttribute('data-reading'),'large');
- await d.go('#/designs');assert.equal(d.document.querySelectorAll('.design-option').length,4);
+ await d.go('#/designs');assert.equal(d.document.querySelectorAll('.design-option').length,5);
 });
 test('design exports are self-contained, with gallery entry and intact portraits',()=>{
  const html=readFileSync(new URL('../Rouso_Design_Options.html',import.meta.url),'utf8');
@@ -64,7 +65,7 @@ test('actual design CSS uses high-contrast text on white and soft reading surfac
  const luminance=hex=>hex.match(/[a-f\d]{2}/gi).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
  const contrast=(a,b)=>{const values=[luminance(a),luminance(b)].sort((x,y)=>y-x);return(values[0]+.05)/(values[1]+.05);};
  const palettes=[...css.matchAll(/:root(?:\[data-design="[a-z]+"\])?\{([^}]+)\}/g)].map(m=>Object.fromEntries([...m[1].matchAll(/--(ink|muted|teal|paper|soft):(#\w{6})/g)].map(v=>[v[1],v[2]]))).filter(p=>p.ink);
- assert.equal(palettes.length,4);
+ assert.equal(palettes.length,5);
  for(const palette of palettes){
   for(const background of ['#ffffff',palette.paper,palette.soft]){
    assert.ok(contrast(palette.ink,background)>=7,'primary text must meet 7:1');
