@@ -1,0 +1,35 @@
+# UI interaction review — 2026-12-03
+
+## Fixed issues
+
+| Issue | Trigger | Result after fix |
+| --- | --- | --- |
+| Missing membership return navigation | Free learner opens Manage membership | Explicit Back to My learning link; guest gets Back to courses |
+| Deferred action survived canceled login | Guest selects Save, closes login, later signs up | Canceled Save no longer resumes after unrelated signup |
+| Filters leaked between collections | Select Head & neck in Courses, then open Free resources | Each collection retains its own search/topic/access state |
+| Preview route hidden by CSS | Open a locked full chapter | Direct free-preview link remains visible |
+| Resource access modal stayed open on same-route link | From a preview, open locked resources and click that preview again | Modal closes and the underlying page is usable |
+
+## Conversion improvement
+
+My learning now includes a More to discover collection of all published courses the current learner cannot access. Cards show access type, preview/course-detail links and membership or individual-purchase actions. The full catalogue continues to show all published courses to guests and non-subscribers. Drafts stay hidden.
+
+## Automated interaction coverage
+
+25 DOM interaction scenarios cover the existing action types in both learner and admin modules, plus link navigation across guest, free learner, subscriber, individual purchaser and admin states. Tests dispatch click/input/change/submit/keyboard events against the HTML DOM and run the real application event handlers.
+
+- Header/footer/catalog/course/learning/library/membership/admin internal links.
+- Search, topic/access filters, empty-state reset and independent collection filters.
+- Menu, dialogs, backdrop/Escape, keyboard tabs and focus wrap/return.
+- Login/signup/logout, deferred checkout and completion, account switching/reset.
+- Saved courses, progress toggling, resource tabs, locked/full resource access.
+- Monthly/annual subscription, cancellation/resume, expiry/renewal and independent purchases.
+- Admin creation/editing, required content errors, chapters, publication/unpublication.
+- PDF/video metadata validation, member search, expiring grants/revocation, learner preview and audit updates.
+- Missing routes and unavailable browser storage.
+
+The first five regression tests were run against the old implementation and failed, then passed after repair. Total tests: 76, including previous access, store and bundle initialization tests.
+
+## Limits
+
+DOM simulation uses the official LinkeDOM worker build with a small local adapter for routing/storage/forms/focus. This is not browser E2E automation or a layout renderer. Browser visual, actual mobile viewport, native file picker and browser validation checks remain pending: localhost connectivity is unavailable and file URL automation is blocked. No claim that every pixel/real-browser interaction has been validated.

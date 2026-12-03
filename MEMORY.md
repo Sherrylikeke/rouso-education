@@ -45,3 +45,10 @@ Updated 2026-12-03. Project context only; never store credentials/private member
 1. Demo implementation and task commits complete; compact reminder delivered. All 51 tests pass. User-facing deliverable: Rouso_Demo.html at repo root; download/open in browser, Demo controls switches roles. No pending dev server.
 2. Await design/interaction feedback, or resume supported private hosting when connectivity permits. Clearly preserve simulation and unverified browser/hosting notes. Do not present an unlaunched URL as available.
 3. Obtain visual/interaction feedback, resolve supported preview/hosting access and validate desktop/mobile. User making code public did not authorize public website access.
+
+## UI review and conversion follow-up (2026-12-03)
+- User reported no return from free learner Manage membership and requested all clickable UI be tested. Also requested locked courses remain discoverable to non-subscribers.
+- Fixed membership back navigation, stale canceled-login callbacks, course/resource filter leakage, hidden locked-chapter preview CTA and same-route resource modal not closing. Added locked discovery cards with preview, membership and individual-purchase CTAs to My learning.
+- Added tests/ui.test.mjs and tests/helpers/demo-harness.mjs with 25 DOM interaction scenarios; all declared learner/admin click action types covered. Five initial regression tests failed before repair and passed after. 76 total tests pass. UI_TEST_REPORT.md documents exact scope.
+- Added MIT-licensed official LinkeDOM worker to tests/vendor (blob fa7dc792b82e558ed5265cbe5b175e7a859264cf), because npm DNS is unavailable. Test-only, excluded from exported app. Browser layout/E2E still unverified; DOM test harness explicitly documents its approximations.
+- Batch sync pending: src app/learner/dialog/styles, tests/ui.test.mjs, tests/helpers/demo-harness.mjs, tests/vendor files, root Rouso_Demo.html/UI_TEST_REPORT.md/MEMORY.md/README.md. Instructor biography is the next separate task and still being researched; public clinic/OFOP/RCC sources found, portrait pending verification.

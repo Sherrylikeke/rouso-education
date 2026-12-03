@@ -5,7 +5,7 @@ Professional learning platform for Rouso Katsaros. Planning baseline: 2026-12-03
 ## Status
 Interactive demonstration in development. Responsive home, course discovery/details, fictional accounts, learner library/progress and simulated membership/individual-course checkout are implemented. Admin course editing/publication, lesson/preview configuration, file metadata selection, member grants/revocation and activity history are implemented. All authentication, upload and payment behavior is simulated. Repository: https://github.com/Sherrylikeke/rouso-education (public, changed by the owner).
 
-Run with Node.js 20+: `npm run dev` (http://127.0.0.1:4173), `npm run build` and `npm test`. No dependency installation is required. The build produces a self-contained `dist/index.html` that can be opened directly for a presentation. Prices are TBD, videos/PDF viewer are placeholders and all account/payment state is browser-local. Browser visual validation is currently blocked by preview connectivity and file URL policy; 51 access/store/bundle-route tests and syntax/build checks pass. Browser ES modules were chosen for a lightweight, portable demo; the production stack remains a separate decision.
+Run with Node.js 20+: `npm run dev` (http://127.0.0.1:4173), `npm run build` and `npm test`. No dependency installation is required. The build produces a self-contained `dist/index.html` that can be opened directly for a presentation. Prices are TBD, videos/PDF viewer are placeholders and all account/payment state is browser-local. Browser visual validation is currently blocked by preview connectivity and file URL policy; 76 access/store/bundle-route/DOM-interaction tests and syntax/build checks pass. Browser ES modules were chosen for a lightweight, portable demo; the production stack remains a separate decision.
 
 ## Product direction
 Combine Coursera-style structured courses with Keep-inspired ongoing learning: short lessons, saved progress, new content and a personal learning library. Build a responsive website first, consider an installable PWA next, and assess a native app after real usage validates the need. Do not copy either product's branding or assets.
@@ -112,3 +112,7 @@ See MEMORY.md for continuity and AGENTS.md for contributor rules.
 Download `Rouso_Demo.html` from this repository and open it in a browser, or run `npm run build` and use `dist/index.html`. See DEMO_GUIDE.md for a short presentation script. Use **Demo controls** to switch learner/admin identities or reset sample data. The self-contained export needs no local web server.
 
 This is a demonstrable interaction prototype. Original teaching assets and real authentication, payment, secure media storage, cross-device data sync and backend authorization are not connected. No live Site deployment has been verified. Browser visual/mobile and interaction QA remains pending.
+
+## Interaction review
+
+See UI_TEST_REPORT.md. Membership management has explicit return navigation and My learning exposes locked course previews and paid access options. The DOM interaction suite executes all current learner/admin click action types and exercises five identities. Real browser layout/native-input E2E QA is still pending. Test-only LinkeDOM is vendored with its MIT license and is not part of the delivered app.
