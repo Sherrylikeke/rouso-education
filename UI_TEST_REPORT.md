@@ -16,7 +16,7 @@ My learning now includes a More to discover collection of all published courses 
 
 ## Automated interaction coverage
 
-25 DOM interaction scenarios cover the existing action types in both learner and admin modules, plus link navigation across guest, free learner, subscriber, individual purchaser and admin states. Tests dispatch click/input/change/submit/keyboard events against the HTML DOM and run the real application event handlers.
+26 DOM interaction scenarios cover the existing action types in both learner and admin modules, plus link navigation across guest, free learner, subscriber, individual purchaser and admin states. Tests dispatch click/input/change/submit/keyboard events against the HTML DOM and run the real application event handlers.
 
 - Header/footer/catalog/course/learning/library/membership/admin internal links.
 - Search, topic/access filters, empty-state reset and independent collection filters.
@@ -27,8 +27,9 @@ My learning now includes a More to discover collection of all published courses 
 - Admin creation/editing, required content errors, chapters, publication/unpublication.
 - PDF/video metadata validation, member search, expiring grants/revocation, learner preview and audit updates.
 - Missing routes and unavailable browser storage.
+- Home/course instructor links, profile return navigation, source-link attributes, and the free-lesson/membership conversion journey. The link sweep now includes the instructor page for all five roles.
 
-The first five regression tests were run against the old implementation and failed, then passed after repair. Total tests: 76, including previous access, store and bundle initialization tests.
+The first five regression tests were run against the old implementation and failed, then passed after repair. Total tests: 78, including previous access/store/bundle tests and a portrait byte-for-byte embedding check. Navigation CSS now anchors its dropdown to the header, collapses before the expanded five-link menu becomes crowded, and retains login/logout at small widths; rendered viewport verification is still pending.
 
 ## Limits
 

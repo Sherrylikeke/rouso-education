@@ -37,3 +37,7 @@ Selecting a teaching file in the admin demo records metadata only, not the origi
 ## Verification limits
 
 Unit tests verify access rules and the simulated account lifecycle. Syntax and build checks verify the modules and exported HTML script. Browser visual, responsive and end-to-end interaction QA remains pending because the current preview environment blocks localhost connectivity and file URL automation. No published Site URL has been verified.
+# Instructor introduction
+
+From the homepage, select **Meet Rouso & explore his background**, or use **Meet Rouso** in the header/footer. Show the portrait, education/practice/teaching background and linked public sources. Course details also link to this page through **About Rouso**. Follow **Explore a free lesson**, then return to the profile and choose **Explore membership** to demonstrate the journey from instructor credibility to trying and choosing learning access.
+

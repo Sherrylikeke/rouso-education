@@ -116,3 +116,7 @@ This is a demonstrable interaction prototype. Original teaching assets and real 
 ## Interaction review
 
 See UI_TEST_REPORT.md. Membership management has explicit return navigation and My learning exposes locked course previews and paid access options. The DOM interaction suite executes all current learner/admin click action types and exercises five identities. Real browser layout/native-input E2E QA is still pending. Test-only LinkeDOM is vendored with its MIT license and is not part of the delivered app.
+
+## Meet the instructor
+
+The homepage, course details and **Meet Rouso** page now introduce Rouso Katsaros using his public clinic biography and institutional records. The named clinic portrait is embedded in the standalone export. See INSTRUCTOR_SOURCES.md for evidence, date context and photo reuse status. The profile includes source links and routes into free learning, course discovery and membership. All 78 automated tests pass, including 26 DOM interaction scenarios; browser visual/mobile verification remains pending.
