@@ -1,0 +1,108 @@
+/* Shared comparison chrome, independent of the five product designs. */
+.design-toolbar{background:#fff;color:#14243b;border-bottom:1px solid #b8c5d5;font-family:Arial,Helvetica,sans-serif;position:relative;z-index:25}
+.design-toolbar-inner{max-width:1376px;margin:auto;padding:10px 32px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.design-index{font-size:.889rem;font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.design-switches{display:flex;gap:6px;flex-wrap:wrap}
+.design-switches button,.reading-toggle{font-size:.833rem;border:1px solid #c7d1df;color:#24354d;background:#fff;min-height:42px;padding:8px 12px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600}
+.design-switches button[aria-pressed="true"]{border:2px solid #14243b;background:#edf2f9;padding:7px 11px;box-shadow:0 0 0 1px #14243b}
+.design-dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0}
+.design-dot.academy{background:#174ec4}
+.design-dot.studio{background:#b52e4c}
+.design-dot.editorial{background:#862641}
+.design-dot.momentum{background:#086350}
+.reading-toggle[aria-pressed="true"]{color:#fff;background:#14243b;border-color:#14243b}
+.reading-toggle span{font-size:.778rem}
+.design-gallery{font-family:Arial,'Microsoft YaHei',sans-serif;color:#14243b;--teal:#174ec4;--ink:#14243b;--muted:#415166;--line:#ccd5e2;--navy:#102443;--heading-font:Arial,Helvetica,sans-serif;padding-bottom:60px}
+.design-gallery-head{padding:50px 0 32px;max-width:920px}
+.design-gallery-head h1{font-size:2.7rem;line-height:1.25;margin-bottom:18px}
+.design-gallery-head p{font-size:1.056rem}
+.design-options{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.design-option{border:1px solid #bdc9d9;border-radius:14px;overflow:hidden;background:#fff}
+.design-option-content{padding:28px}
+.design-option-title{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.design-option-title h2{font-size:1.35rem;margin:0 0 4px}
+.design-option-title p{font-size:.889rem;margin:0}
+.design-letter{width:44px;height:44px;border-radius:8px;background:#edf2f9;display:grid;place-items:center;font-size:1.2rem;font-weight:700;flex-shrink:0}
+.design-current{margin-left:auto;background:#e5ecff;color:#274575;font-size:.778rem;padding:5px 10px;border-radius:5px;white-space:nowrap}
+.design-option-content>p{font-size:.944rem}
+.design-option-content .design-type{font-size:.833rem;border-top:1px solid #ccd5e2;padding-top:15px}
+.design-option-content .btn{width:100%;margin-top:4px}
+.design-reading{margin-top:45px;border-block:1px solid #ccd5e2;padding:30px 0}
+.design-reading h2,.design-references h2{font-size:1.7rem}
+.design-reading>div{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.design-reading strong{color:#14243b}
+.design-reading p{margin-bottom:0}
+.design-references{padding-top:36px;max-width:940px}
+.design-references li{font-size:.944rem;line-height:1.8;margin-bottom:10px;color:#415166}
+.design-references a{color:#174ec4;text-decoration:underline;text-underline-offset:3px}
+.design-mini{background:#edf3ff;padding:22px 26px 0;overflow:hidden;min-height:350px;font-family:Arial,Helvetica,sans-serif;color:#14243b}
+.mini-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #b8c6dd;padding-bottom:13px}
+.mini-nav b{font-size:1.4rem;line-height:1;letter-spacing:-.04em}
+.mini-nav b span{display:block;font-size:.56rem;text-transform:uppercase;letter-spacing:.17em;margin-top:4px}
+.mini-nav>span{font-size:.67rem}
+.mini-hero{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;align-items:center;padding:24px 0}
+.mini-kicker{font-size:.61rem;letter-spacing:.1em;font-weight:700;color:#174ec4}
+.mini-hero h2{font-family:Arial,Helvetica,sans-serif;font-size:1.65rem;color:inherit;line-height:1.12;letter-spacing:-.04em;margin:12px 0}
+.mini-hero p{font-size:.778rem;line-height:1.5;color:inherit;margin-bottom:16px}
+.mini-cta{font-size:.667rem;color:#fff;background:#174ec4;border-radius:5px;padding:9px 11px;display:inline-block;font-weight:700}
+.mini-art{height:190px;overflow:hidden;background:#d7e5ff;border-radius:18px;color:#476baf}
+.mini-art svg{width:100%;height:240px}
+.mini-bottom{display:flex;gap:12px;border-top:1px solid #b8c6dd;padding:13px 0;font-size:.667rem;font-weight:700;justify-content:space-between}
+.option-studio .design-mini{background:#141923;color:#fff}
+.option-studio .mini-kicker{color:#ff9ab0}
+.option-studio .mini-cta{background:#b52e4c}
+.option-studio .mini-art{background:#252d3b;display:grid;place-items:center}
+.option-studio .mini-art img{height:180px;width:138px;object-fit:cover}
+.option-studio .mini-hero h2{text-transform:uppercase;font-size:1.5rem}
+.option-studio .mini-nav,.option-studio .mini-bottom{border-color:#566074}
+.option-studio .design-option-content .btn{background:#b52e4c}
+.option-editorial .design-mini{background:#fff;color:#381b2b}
+.option-editorial .mini-hero h2{font-family:Georgia,serif;font-weight:400;font-size:1.9rem}
+.option-editorial .mini-art{background:#f5e9ef;color:#88546b;border-radius:0;border-top:3px solid #862641}
+.option-editorial .mini-kicker{color:#862641}
+.option-editorial .mini-cta,.option-editorial .design-option-content .btn{background:#862641;border-radius:0}
+.option-momentum .design-mini{background:#f2f8f4;color:#14271f}
+.option-momentum .mini-art{background:#d8f6b5;color:#4b7858;border-radius:22px}
+.option-momentum .mini-cta{background:#d8f6b5;color:#14271f;border-radius:20px}
+.option-momentum .mini-kicker{color:#086350}
+.option-momentum .design-option-content .btn{background:#086350;border-radius:25px}
+@media(max-width:1180px){.design-switch-label{display:none}
+}
+@media(max-width:900px){.design-options{gap:22px}
+.design-mini{padding-inline:18px}
+.mini-nav>span{display:none}
+.mini-hero{grid-template-columns:1.2fr 1fr}
+.mini-hero h2{font-size:1.4rem}
+.option-editorial .mini-hero h2{font-size:1.55rem}
+.option-studio .mini-hero h2{font-size:1.3rem}
+.design-option-content{padding:22px}
+.design-option-title h2{font-size:1.2rem}
+.design-reading>div{grid-template-columns:1fr;gap:20px}
+}
+@media(max-width:640px){.design-toolbar-inner{padding:10px 16px;gap:8px 12px}
+.design-index{font-size:.833rem}
+.design-switches{order:3;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.design-switches button{font-size:.889rem;min-height:44px}
+.reading-toggle{margin-left:auto}
+.design-gallery-head{padding:35px 0 22px}
+.design-gallery-head h1{font-size:2rem}
+.design-gallery-head p{font-size:1rem}
+.design-options{grid-template-columns:1fr}
+.design-mini{min-height:330px;padding-inline:24px}
+.mini-nav>span{display:block;font-size:.61rem}
+.mini-hero h2{font-size:1.65rem}
+.option-studio .mini-hero h2{font-size:1.5rem}
+.option-editorial .mini-hero h2{font-size:1.85rem}
+.design-option-content{padding:24px}
+.design-option-title h2{font-size:1.3rem}
+.design-reading h2,.design-references h2{font-size:1.5rem}
+}
+
+.design-dot.classic{background:#217667}
+.option-classic .design-mini{background:#fff;color:#16333b}
+.option-classic .mini-kicker{color:#217667}
+.option-classic .mini-hero h2{font-weight:600}
+.option-classic .mini-hero h2 em{font-family:Georgia,serif;font-weight:400;color:#217667}
+.option-classic .mini-art{background:#e8efeb;color:#527367;border-radius:55px 12px 12px 12px}
+.option-classic .mini-cta,.option-classic .design-option-content .btn{background:#217667}
+
