@@ -1,0 +1,22 @@
+# Rouso Education demo downloads
+
+Six visual directions are available. Each file is a complete, self-contained HTML demo.
+
+| Option | Design | File |
+| --- | --- | --- |
+| A | Blue and white Professional Academy | [Rouso_Demo_A_Academy.html](Rouso_Demo_A_Academy.html) |
+| B | Instructor Studio with a dark hero | [Rouso_Demo_B_Studio.html](Rouso_Demo_B_Studio.html) |
+| C | Burgundy Learning Journal | [Rouso_Demo_C_Journal.html](Rouso_Demo_C_Journal.html) |
+| D | Green Everyday Momentum | [Rouso_Demo_D_Momentum.html](Rouso_Demo_D_Momentum.html) |
+| E | Original Light | [Rouso_Demo_E_Original_Light.html](Rouso_Demo_E_Original_Light.html) |
+| F | Original Dark | [Rouso_Demo_F_Original_Dark.html](Rouso_Demo_F_Original_Dark.html) |
+
+Use [Rouso_Design_Options.html](Rouso_Design_Options.html) to compare all six together. E and F are separate light and dark choices using the original layout, typography and teal buttons. Each named file starts in its own design; the comparison controls can still switch to another design.
+
+## Open a demo
+
+1. Open one of the file links above on GitHub.
+2. Click **Download raw file** (the download icon near the Raw button).
+3. Open the downloaded HTML in Chrome, Edge or another browser.
+
+GitHub's file page displays source code; it does not run the demo. No installation or local server is required. Accounts, payments, uploads and lesson media are simulated. No final visual direction has been selected.
