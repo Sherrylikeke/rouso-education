@@ -7,8 +7,8 @@ import {initialState} from '../../src/store.mjs';
 // A real HTML DOM/event simulation, not a browser or a CSS layout engine.
 // No network, browser driver or operating-system UI is used.
 export const actionCoverage=new Set();
-export function createDemo({session=null,hash='#/',seed,blockedStorage=false}={}){
- const html=readFileSync(new URL('../../dist/index.html',import.meta.url),'utf8');
+export function createDemo({session=null,hash='#/',seed,blockedStorage=false,exportFile,designPreference}={}){
+ const html=readFileSync(new URL(exportFile?'../../'+exportFile:'../../dist/index.html',import.meta.url),'utf8');
  const code=html.match(/<script type="module">([\s\S]*)<\/script>/)[1];
  const {document,window:domWindow}=parseHTML(html.replace(/<script[\s\S]*?<\/script>/g,''));
  let active=document.body;
@@ -23,6 +23,7 @@ export function createDemo({session=null,hash='#/',seed,blockedStorage=false}={}
  if(!Object.getOwnPropertyDescriptor(domWindow.HTMLInputElement.prototype,'checked'))Object.defineProperty(domWindow.HTMLInputElement.prototype,'checked',{configurable:true,get(){return this.hasAttribute('checked');},set(value){this.toggleAttribute('checked',Boolean(value));}});
  const original=seed||initialState();original.session=session;
  const storage=new Map([['rouso-demo-v1',JSON.stringify(original)]]);
+ if(designPreference)storage.set('rouso-design-v1',designPreference);
  const localStorage={getItem:key=>{if(blockedStorage)throw Error('blocked');return storage.get(key)||null;},setItem:(key,value)=>{if(blockedStorage)throw Error('blocked');storage.set(key,value);}};
  const listeners=new Map();let currentHash=hash;let scrollCount=0;
  const location={get hash(){return currentHash;},set hash(next){if(next===currentHash)return;currentHash=next;queueMicrotask(()=>{for(const listener of listeners.get('hashchange')||[])listener({type:'hashchange'});});}};
