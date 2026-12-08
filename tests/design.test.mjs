@@ -11,11 +11,16 @@ test('comparison gallery opens each complete design and preserves real course li
  const d=createDemo({hash:'#/designs'});
  assert.equal(d.document.querySelectorAll('.design-option').length,6);
  assert.ok(d.has('[data-open-home][data-design="classic"]'),'original teal version must be selectable');
- assert.match(d.text(),/\u84dd\u767d\u4e13\u4e1a\u5b66\u9662/,'Chinese names must survive Windows file encoding');
+ assert.match(d.text(),/Explore the possibilities/);
+ assert.equal(d.find('.design-gallery').getAttribute('lang'),'en');
+ assert.doesNotMatch(d.text(),/[\u3400-\u9fff]/,'the review entry must be entirely English');
+ for(const option of designOptions) assert.match(d.find(`.option-${option.id}`).textContent,new RegExp(option.name));
  for(const option of designOptions){
   await d.go('#/designs');await d.click(`[data-open-home][data-design="${option.id}"]`);
   assert.equal(d.hash(),'#/');assert.ok(d.has(`.hero-${option.id}`));
   assert.equal(d.document.documentElement.getAttribute('data-design'),option.id);
+  assert.doesNotMatch(d.find('.design-toolbar').textContent,/[\u3400-\u9fff]/);
+  assert.match(d.find('.reading-toggle').textContent,new RegExp(['classic','classic-dark'].includes(option.id)?'Original text size':'Larger text'));
   await d.click('.hero .actions a[href="#/courses"]');assert.equal(d.document.querySelectorAll('.course-card').length,4);
  }
 });
@@ -25,6 +30,7 @@ test('design and reading preferences survive route changes without changing lear
  assert.equal(d.find('#course-search').value,'liver');assert.equal(d.document.querySelectorAll('.course-card').length,1);
  await d.click('[data-action="reading-toggle"]');
  assert.equal(d.document.documentElement.getAttribute('data-reading'),'large');
+ assert.match(d.find('.reading-toggle').textContent,/Standard text/);
  assert.equal(d.find('[data-action="reading-toggle"]').getAttribute('aria-pressed'),'true');
  await d.go('#/library');assert.equal(d.document.documentElement.getAttribute('data-design'),'editorial');
  assert.equal(d.document.documentElement.getAttribute('data-reading'),'large');assert.deepEqual(d.state(),original);
