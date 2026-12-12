@@ -20,3 +20,13 @@ Use [Rouso_Design_Options.html](Rouso_Design_Options.html) to compare all six to
 3. Open the downloaded HTML in Chrome, Edge or another browser.
 
 GitHub's file page displays source code; it does not run the demo. No installation or local server is required. Accounts, payments, uploads and lesson media are simulated. No final visual direction has been selected.
+
+## Creator and pricing preview
+
+1. Use **Demo controls** to select **Rouso - Admin studio**.
+2. Open **My learning**, any main-menu page, or **Preview as a learner**. The creator session stays active. Use **Preview as** to compare a guest with a sample learner.
+3. Choose **Back to Creator studio** or the **Creator studio** button at any time to return.
+4. In **Creator studio > Pricing**, set monthly and annual membership prices and the currency, then choose **Save membership prices**.
+5. In **Courses & content > Edit**, set the individual course amount and currency, then choose **Save course**. Public and Free account courses remain free.
+
+Saved prices appear in the learner pages and simulated checkout. Blank prices stay unconfirmed. Price changes apply to new simulated orders; earlier order amounts and existing memberships remain unchanged. Demo edits are saved only in the current browser and take no payment.
