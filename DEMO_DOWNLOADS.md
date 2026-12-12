@@ -30,3 +30,15 @@ GitHub's file page displays source code; it does not run the demo. No installati
 5. In **Courses & content > Edit**, set the individual course amount and currency, then choose **Save course**. Public and Free account courses remain free.
 
 Saved prices appear in the learner pages and simulated checkout. Blank prices stay unconfirmed. Price changes apply to new simulated orders; earlier order amounts and existing memberships remain unchanged. Demo edits are saved only in the current browser and take no payment.
+
+## Build a course from sessions
+
+In **Creator studio > Courses & content > Create course** (or **Edit**), the editor has three sections:
+
+1. **Course information:** course title, label, short summary, full introduction and learning outcomes. The editor explains where each field appears on the course page.
+2. **Sessions / Classes:** add each class title and introduction, planned duration, optional free preview, one video and session PDFs. Use **Add multiple videos** to create one session per selected video in filename order. Review the generated titles and introductions; use **Move up / Move down** to change the order or replace a video inside its session.
+3. **Course resources & publishing:** select PDFs for the whole course and save as a draft or publish in this browser's demo.
+
+You can select one video at a time or several together. The demo records only filenames, types and sizes; it does not upload, store or play the original video/PDF contents. Existing file references remain when editing a saved course.
+
+An active membership includes **every published course**. Non-members can purchase a complete paid course individually. There is one paid-course category and one single-course price, with no purchase-only category. Public and Free account content stays free. Earlier local demo data is updated to this policy without resetting purchases or progress.
