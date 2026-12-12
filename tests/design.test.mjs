@@ -47,7 +47,7 @@ test('all six designs retain free-learner previews, locked lessons and return na
 });
 test('design switching retains subscriber, purchaser and admin permissions',async()=>{
  for(const option of designOptions){
-  for(const [session,course,expected] of [['jordan','head-neck/connections','A space for the real lesson'],['jordan','visceral-gerd/relationships','Full lesson locked'],['sam','visceral-gerd/relationships','A space for the real lesson']]){
+  for(const [session,course,expected] of [['jordan','head-neck/connections','A space for the real lesson'],['jordan','visceral-gerd/relationships','A space for the real lesson'],['sam','visceral-gerd/relationships','A space for the real lesson']]){
    const d=createDemo({session,hash:'#/learn/'+course});await d.click(`[data-design="${option.id}"]`);assert.match(d.find('#main').textContent,new RegExp(expected));
   }
   const d=createDemo({session:'admin',hash:'#/admin/courses'});await d.click(`[data-design="${option.id}"]`);

@@ -81,7 +81,8 @@ async function setCoursePrice(d,value,currency='CAD',id='visceral-gerd'){
 }
 
 test('edited course price reaches catalog, detail, checkout and orders while earlier orders keep their amount',async()=>{
- const d=createDemo({session:'admin',hash:'#/admin/courses'});
+ const seed=initialState();seed.members.find(member=>member.id==='jordan').subscription=null;
+ const d=createDemo({session:'admin',hash:'#/admin/courses',seed});
  await setCoursePrice(d,'129.95','USD');
  assert.deepEqual(d.state().courses.find(c=>c.id==='visceral-gerd').price,{amountMinor:12995,currency:'USD'});
  assert.match(d.find('.admin-table').textContent,/USD\s*129\.95/);

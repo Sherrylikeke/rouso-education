@@ -11,7 +11,7 @@ const NOW = '2026-12-03T16:00:00.000Z';
 const BEFORE = '2026-12-03T15:59:59.999Z';
 const AFTER = '2026-12-03T16:00:00.001Z';
 
-const course = (access = 'member', overrides = {}) => ({
+const course = (access = 'paid', overrides = {}) => ({
   id: 'anatomy', status: 'published', access, ...overrides,
 });
 const learner = (overrides = {}) => ({
@@ -61,7 +61,7 @@ for (const status of ['active', 'canceling']) {
       assert.equal(canAccessCourse(user, item, NOW), expected);
       assert.equal(canAccessLesson(user, item, fullLesson, NOW), expected);
       assert.equal(canAccessResource(user, item, courseResource, NOW), expected);
-      assert.equal(getAccessReason(user, item, NOW), expected ? 'subscription' : 'subscription_required');
+      assert.equal(getAccessReason(user, item, NOW), expected ? 'subscription' : 'purchase_or_subscription_required');
     });
   }
 }
@@ -70,17 +70,19 @@ test('expired subscription status is denied even when its end date is in the fut
   assert.equal(canAccessCourse(subscriber('expired'), course(), NOW), false);
 });
 
-test('an active subscription does not unlock purchase-only courses or their full content', () => {
-  const user = subscriber();
-  const item = course('purchase');
-  assert.equal(canAccessCourse(user, item, NOW), false);
-  assert.equal(canAccessLesson(user, item, fullLesson, NOW), false);
-  assert.equal(canAccessResource(user, item, courseResource, NOW), false);
-  assert.equal(getAccessReason(user, item, NOW), 'purchase_required');
+test('membership opens every published paid course, including legacy paid categories', () => {
+  for (const access of ['paid','member','purchase']) {
+    const user = subscriber();
+    const item = course(access);
+    assert.equal(canAccessCourse(user, item, NOW), true);
+    assert.equal(canAccessLesson(user, item, fullLesson, NOW), true);
+    assert.equal(canAccessResource(user, item, courseResource, NOW), true);
+    assert.equal(getAccessReason(user, item, NOW), 'subscription');
+  }
 });
 
-test('purchases survive subscription expiry and cancellation for both paid access types', () => {
-  for (const access of ['member', 'purchase']) {
+test('purchases survive subscription expiry and cancellation for unified and legacy paid courses', () => {
+  for (const access of ['paid', 'member', 'purchase']) {
     for (const subscription of [
       null,
       { status: 'active', endsAt: BEFORE },
@@ -111,9 +113,9 @@ test('removing a purchase removes that entitlement without removing an independe
   assert.equal(canAccessCourse(subscriber(), course(), NOW), true);
 });
 
-test('valid scoped grants unlock member and purchase-only courses and their content', () => {
+test('valid scoped grants unlock paid courses and their content', () => {
   const user = learner({ grants: [grant()] });
-  for (const access of ['member', 'purchase']) {
+  for (const access of ['paid', 'member', 'purchase']) {
     const item = course(access);
     assert.equal(canAccessCourse(user, item, NOW), true);
     assert.equal(canAccessLesson(user, item, fullLesson, NOW), true);
@@ -162,13 +164,13 @@ test('grant revocation preserves an independent member subscription', () => {
 });
 
 test('guests and free learners can preview published locked courses without full entitlement', () => {
-  for (const access of ['free', 'member', 'purchase']) {
+  for (const access of ['free', 'paid', 'member', 'purchase']) {
     const item = course(access);
     assert.equal(canAccessLesson(null, item, preview, NOW), true);
     assert.equal(canAccessCourse(null, item, NOW), false);
     assert.equal(canAccessResource(null, item, courseResource, NOW), false);
   }
-  for (const access of ['member', 'purchase']) {
+  for (const access of ['paid', 'member', 'purchase']) {
     const item = course(access);
     assert.equal(canAccessLesson(learner(), item, preview, NOW), true);
     assert.equal(canAccessLesson(learner(), item, fullLesson, NOW), false);
@@ -183,7 +185,7 @@ test('only an explicit boolean preview flag opens a locked lesson', () => {
 });
 
 test('public and free resources are independent of course entitlement on published courses', () => {
-  for (const access of ['public', 'free', 'member', 'purchase']) {
+  for (const access of ['public', 'free', 'paid', 'member', 'purchase']) {
     const item = course(access);
     assert.equal(canAccessResource(null, item, publicResource, NOW), true);
     assert.equal(canAccessResource(null, item, freeResource, NOW), false);
@@ -200,7 +202,7 @@ test('drafts deny every learner pathway, including previews and open resources',
     learner({ purchases: ['anatomy'] }),
     learner({ grants: [grant()] }),
   ];
-  for (const access of ['public', 'free', 'member', 'purchase']) {
+  for (const access of ['public', 'free', 'paid', 'member', 'purchase']) {
     const item = course(access, { status: 'draft' });
     for (const user of users) {
       assert.equal(canAccessCourse(user, item, NOW), false);
@@ -218,7 +220,7 @@ test('drafts deny every learner pathway, including previews and open resources',
 test('admins can access published and draft content without any paid entitlement', () => {
   const user = { id: 'demo-admin', role: 'admin' };
   for (const status of ['published', 'draft']) {
-    for (const access of ['public', 'free', 'member', 'purchase']) {
+    for (const access of ['public', 'free', 'paid', 'member', 'purchase']) {
       const item = course(access, { status });
       assert.equal(canAccessCourse(user, item, NOW), true);
       assert.equal(getAccessReason(user, item, NOW), 'admin');
@@ -275,12 +277,12 @@ test('missing content and unsupported access settings fail closed for learners',
   assert.equal(canAccessResource(user, course('public'), { access: 'unknown' }, NOW), false);
 });
 
-test('reason codes distinguish sign-in, subscription and purchase requirements', () => {
-  for (const access of ['free', 'member', 'purchase']) {
+test('reason codes distinguish sign-in and paid-access requirements', () => {
+  for (const access of ['free', 'paid', 'member', 'purchase']) {
     assert.equal(getAccessReason(null, course(access), NOW), 'login_required');
   }
-  assert.equal(getAccessReason(learner(), course(), NOW), 'subscription_required');
-  assert.equal(getAccessReason(learner(), course('purchase'), NOW), 'purchase_required');
+  assert.equal(getAccessReason(learner(), course(), NOW), 'purchase_or_subscription_required');
+  assert.equal(getAccessReason(learner(), course('purchase'), NOW), 'purchase_or_subscription_required');
 });
 
 test('functions are deterministic and do not mutate frozen inputs or the supplied Date', () => {

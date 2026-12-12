@@ -30,9 +30,9 @@ test('instructor portrait is embedded intact for the offline presentation',()=>{
 for(const [path,text] of [['#/','A deeper understanding.'],['#/courses','Find your next connection.'],['#/resources','A good place to begin.'],['#/course/head-neck','What you will explore'],['#/learn/head-neck/overview','A space for the real lesson.'],['#/learn/head-neck/connections','Full lesson locked'],['#/membership','One course. Or a new rhythm.'],['#/library','A space for your learning.']]){
  test(`export initializes route ${path}`,()=>assert.ok(renderRoute(path).includes(text)));
 }
-test('export renders subscriber access but keeps individual-only courses locked',()=>{
+test('export renders membership access to all paid courses and independent single-course purchases',()=>{
  assert.ok(renderRoute('#/learn/head-neck/connections','jordan').includes('A space for the real lesson.'));
- assert.ok(renderRoute('#/learn/visceral-gerd/relationships','jordan').includes('Full lesson locked'));
+ assert.ok(renderRoute('#/learn/visceral-gerd/relationships','jordan').includes('A space for the real lesson.'));
  assert.ok(renderRoute('#/learn/visceral-gerd/relationships','sam').includes('A space for the real lesson.'));
 });
 test('learner library initializes against shared seeded membership state',()=>{

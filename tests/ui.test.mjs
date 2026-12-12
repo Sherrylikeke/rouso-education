@@ -62,7 +62,7 @@ test('catalog search, topic/access filtering and empty-state reset work',async()
  const d=createDemo({hash:'#/courses'});await d.input('#course-search','liver');assert.equal(d.document.querySelectorAll('.course-card').length,1);
  await d.input('#course-search','nonexistent');assert.ok(d.has('[data-action="clear-filters"]'));
  await d.click('[data-action="clear-filters"]');assert.equal(d.document.querySelectorAll('.course-card').length,4);
- await d.select('#access-filter','purchase');assert.equal(d.document.querySelectorAll('.course-card').length,1);
+ await d.select('#access-filter','paid');assert.equal(d.document.querySelectorAll('.course-card').length,2);
  await d.select('#access-filter','all');await d.click('[data-category="Neurovascular"]');assert.equal(d.document.querySelectorAll('.course-card').length,1);
 });
 test('mobile navigation, about modal and backdrop/Escape close are interactive',async()=>{
@@ -120,6 +120,7 @@ async function fillCourse(d,title='QA course'){
  await d.input('#admin-course-form [name="title"]',title);
  await d.input('#admin-course-form [name="description"]','A fictional course for testing.');
  await d.input('#admin-course-form [name="outcomes"]','Understand the demo workflow.');
+ if(!d.find('[name="lessonTitle"]').value)await d.input('[name="lessonTitle"]','Welcome & course overview');
 }
 test('Admin course create, validation, chapter edits, file selection and publish/unpublish work',async()=>{
  const d=createDemo({session:'admin',hash:'#/admin/courses'});await d.click('[data-action="admin-new-course"]');
@@ -138,6 +139,91 @@ test('Admin rejects invalid file metadata without persisting a course',async()=>
  const d=createDemo({session:'admin',hash:'#/admin/courses'});await d.click('[data-action="admin-new-course"]');await fillCourse(d);
  d.find('[name="assets"]').files=[{name:'malware.exe',size:42,type:'application/octet-stream'}];await d.submit('#admin-course-form');assert.match(d.find('#admin-course-error').textContent,/Select PDF/);assert.equal(d.state().courses.length,4);
  await d.click('[data-action="close-modal"]');
+});
+
+test('course and session introductions, batch videos, reordering and per-session files reach the learner pages',async()=>{
+ const d=createDemo({session:'admin',hash:'#/admin/courses'});
+ await d.click('[data-action="admin-new-course"]');
+ assert.match(d.find('[role="dialog"]').textContent,/Course information[\s\S]*Sessions \/ Classes[\s\S]*Course resources & publishing/);
+ const firstVideo={name:'01 - Orientation.webm',size:120,type:'video/webm'};
+ const secondVideo={name:'02 - Relationships.mp4',size:150,type:'video/mp4'};
+ await d.files('#admin-batch-videos',[secondVideo,firstVideo]);
+ assert.equal(d.document.querySelectorAll('.admin-lesson-field').length,2);
+ assert.equal(d.find('.admin-lesson-field:first-child [name="lessonTitle"]').value,'Orientation');
+ assert.equal(d.find('.admin-lesson-field:last-child [name="lessonTitle"]').value,'Relationships');
+ await fillCourse(d,'Complete sample course');
+ await d.input('[name="eyebrow"]','Course collection');
+ await d.input('[name="introduction"]','A full introduction to this sample course.\nWho this course is for.');
+ await d.input('.admin-lesson-field:first-child [name="lessonDescription"]','Introduction to the orientation session.');
+ await d.input('.admin-lesson-field:last-child [name="lessonDescription"]','Introduction to the relationships session.');
+ await d.files('.admin-lesson-field:first-child [name="lessonVideo"]',[{name:'orientation-revised.mp4',size:160,type:'video/mp4'}]);
+ await d.click('.admin-lesson-field:first-child [data-action="admin-remove-video"]');
+ assert.match(d.find('.session-video-name').textContent,/No video selected/);
+ await d.files('.admin-lesson-field:first-child [name="lessonVideo"]',[firstVideo]);
+ await d.files('.admin-lesson-field:first-child [name="lessonResources"]',[{name:'session-notes.pdf',size:45,type:'application/pdf'},{name:'extra-notes.pdf',size:46,type:'application/pdf'}]);
+ await d.click('.session-resource-files [data-action="admin-remove-session-resource"]');
+ assert.equal(d.document.querySelectorAll('.session-resource-files [data-action="admin-remove-session-resource"]').length,1);
+ await d.click('.admin-lesson-field:first-child [data-action="admin-session-down"]');
+ await d.click('.admin-lesson-field:last-child [data-action="admin-session-up"]');
+ await d.click('.admin-lesson-field:first-child [data-action="admin-session-down"]');
+ await d.input('[name="price"]','49.00');await d.select('[name="status"]','published');
+ await d.submit('#admin-course-form');assert.ok(!d.has('[role="dialog"]'),d.document.querySelector('#admin-course-error')?.textContent);
+ let course=d.state().courses.at(-1);const sessionIds=course.lessons.map(lesson=>lesson.id);
+ assert.equal(course.access,'paid');assert.equal(course.introduction,'A full introduction to this sample course.\nWho this course is for.');
+ assert.deepEqual(course.lessons.map(lesson=>lesson.title),['Relationships','Orientation']);
+ assert.equal(course.lessons[0].description,'Introduction to the relationships session.');
+ assert.equal(course.lessons[0].video.name,'02 - Relationships.mp4');
+ assert.equal(course.lessons[1].resources[0].name,'extra-notes.pdf');
+ assert.ok(!('content' in course.lessons[0].video));assert.ok(!('url' in course.lessons[0].video));
+ await d.click(`[data-action="admin-edit-course"][data-id="${course.id}"]`);
+ assert.match(d.find('.session-video-name').textContent,/02 - Relationships.mp4/);
+ await d.input('[name="title"]','Complete sample course revised');await d.submit('#admin-course-form');
+ course=d.state().courses.at(-1);assert.deepEqual(course.lessons.map(lesson=>lesson.id),sessionIds);
+ assert.equal(course.lessons[1].resources[0].name,'extra-notes.pdf');
+ await d.click('.nav-actions [data-action="creator-preview"]');await d.go(`#/course/${course.id}`);
+ assert.match(d.find('.course-introduction').textContent,/Who this course is for/);
+ assert.match(d.find('.lesson-list').textContent,/Introduction to the relationships session/);
+ await d.go(`#/learn/${course.id}/${course.lessons[1].id}`);await d.click('#tab-resources');
+ assert.doesNotMatch(d.find('#lesson-resources').textContent,/extra-notes.pdf/,'a free session preview must not expose full-course resource references');
+ await d.go(`#/learn/${course.id}/${course.lessons[0].id}`);assert.match(d.find('#main').textContent,/Full lesson locked/);
+ await d.select('#creator-preview-person','jordan');assert.match(d.find('#main').textContent,/A space for the real lesson/);
+ assert.match(d.find('#lesson-overview').textContent,/Introduction to the relationships session/);
+ await d.go(`#/learn/${course.id}/${course.lessons[1].id}`);await d.click('#tab-resources');
+ assert.match(d.find('#lesson-resources').textContent,/extra-notes.pdf/);
+ await d.click('.creator-preview-bar [data-action="creator-return"]');assert.ok(d.has('[data-action="admin-new-course"]'));
+});
+
+test('batch import validates the whole selection, skips duplicates and discards unsaved media on cancel',async()=>{
+ const d=createDemo({session:'admin',hash:'#/admin/courses'});
+ await d.click('[data-action="admin-new-course"]');
+ const video={name:'01 - Sample.mp4',size:50,type:'video/mp4'};
+ await d.files('#admin-batch-videos',[video,{name:'bad.exe',size:1,type:'application/octet-stream'}]);
+ assert.equal(d.document.querySelectorAll('.admin-lesson-field').length,1);
+ assert.equal(d.find('[name="lessonTitle"]').value,'');assert.match(d.find('#admin-course-error').textContent,/Select MP4/);
+ await d.files('#admin-batch-videos',[video,video]);assert.equal(d.document.querySelectorAll('.admin-lesson-field').length,1);
+ assert.match(d.find('#admin-batch-status').textContent,/1 session added; 1 already-selected video skipped/);
+ await d.files('#admin-batch-videos',[video]);assert.match(d.find('#admin-batch-status').textContent,/0 sessions added/);
+ await d.files('.admin-lesson-field [name="lessonVideo"]',[{name:'too-big.mp4',size:501*1024*1024,type:'video/mp4'}]);
+ assert.match(d.find('#admin-course-error').textContent,/500 MB/);assert.match(d.find('.session-video-name').textContent,/01 - Sample.mp4/);
+ await d.click('[data-action="close-modal"]');assert.equal(d.state().courses.length,4);
+ await d.click('[data-action="admin-new-course"]');assert.match(d.find('.session-video-name').textContent,/No video selected/);
+ await d.click('[data-action="close-modal"]');
+});
+
+test('pricing uses a single course offer and membership unlocks every published course',async()=>{
+ const d=createDemo({session:'admin',hash:'#/admin/pricing'});
+ assert.ok(![...d.document.querySelectorAll('.admin-table th')].some(cell=>cell.textContent==='Access'));
+ assert.doesNotMatch(d.find('.admin-table').textContent,/Individual course|Membership/);
+ await d.click('[data-action="admin-edit-course"][data-id="visceral-gerd"]');
+ assert.deepEqual([...d.find('[name="access"]').querySelectorAll('option')].map(option=>option.value),['public','free','paid']);
+ assert.equal(d.find('[name="access"]').value,'paid');await d.click('[data-action="close-modal"]');
+ await d.click('.nav-actions [data-action="creator-preview"]');await d.select('#creator-preview-person','jordan');
+ for(const course of d.state().courses){
+  await d.go(`#/learn/${course.id}/${course.lessons.at(-1).id}`);
+  assert.match(d.find('#main').textContent,/A space for the real lesson/);
+ }
+ await d.go('#/membership');assert.match(d.find('.featured-plan').textContent,/Every published course/);
+ assert.doesNotMatch(d.find('#main').textContent,/Individual-only|purchase-only|Membership-labelled/);
 });
 test('Admin grants/revokes scoped access and preserves individual purchases',async()=>{
  const d=createDemo({session:'admin',hash:'#/admin/members'});await d.click('[data-action="admin-member"][data-id="sam"]');
