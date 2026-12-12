@@ -108,7 +108,7 @@ test('guest completion can sign in and save the originally requested lesson',asy
 });
 test('Demo controls switch all roles and reset only demo state',async()=>{
  const d=createDemo({session:'alex'});
- for(const id of ['admin','jordan','sam','']){await d.click('[data-action="demo-controls"]');await d.select('#demo-person',id);await d.click('[data-action="apply-person"]');assert.equal(d.state().session,id||null);}
+ for(const id of ['admin','jordan','sam','']){await d.click('[data-action="demo-controls"]');await d.select('#demo-person',id);await d.click('[data-action="apply-person"]');assert.equal(d.state().session,'admin');assert.equal(d.state().previewMemberId,id==='admin'?null:id||'guest');}
  await d.click('[data-action="demo-controls"]');await d.click('[data-action="reset-confirm"]');await d.click('[data-action="reset-demo"]');assert.equal(d.state().session,null);assert.equal(d.state().courses.length,4);assert.equal(d.hash(),'#/');
 });
 test('FAQ disclosures and free-plan return link respond',async()=>{
@@ -144,7 +144,7 @@ test('Admin grants/revokes scoped access and preserves individual purchases',asy
  await d.select('#admin-grant-form [name="courseId"]','visceral-gerd');await d.input('[name="reason"]','Workshop follow-up');await d.input('[name="expiresAt"]','2099-12-31T12:00');await d.submit('#admin-grant-form');
  assert.ok(!d.has('[role="dialog"]'),d.document.querySelector('#admin-grant-error')?.textContent);assert.equal(d.state().members[2].grants.length,1);
  await d.click('[data-action="admin-member"][data-id="sam"]');await d.click('[data-action="admin-revoke-grant"]');assert.equal(d.state().members[2].grants[0].revoked,true);assert.deepEqual(d.state().members[2].purchases,['visceral-gerd']);
- await d.click('[data-action="admin-preview-member"]');assert.equal(d.hash(),'#/library');assert.equal(d.state().session,'sam');
+ await d.click('[data-action="admin-preview-member"]');assert.equal(d.hash(),'#/library');assert.equal(d.state().session,'admin');assert.equal(d.state().previewMemberId,'sam');
 });
 test('Admin subscription expiry and member/course search update the displayed records',async()=>{
  const d=createDemo({session:'admin',hash:'#/admin/members'});await d.input('#admin-member-search','Jordan');assert.equal(d.document.querySelectorAll('tbody tr').length,1);
