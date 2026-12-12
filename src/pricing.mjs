@@ -1,3 +1,4 @@
+import {isPaidCourse} from './data.mjs';
 // Editable demo prices. Store whole cents and copy prices into simulated orders.
 export const priceCurrencies = ['CAD','USD','EUR','GBP','AUD'];
 const maxAmount = 99999999;
@@ -13,7 +14,7 @@ export function parsePrice(value,currency='CAD'){
  return {amountMinor,currency};
 }
 export function validPrice(price){return Boolean(price&&Number.isSafeInteger(price.amountMinor)&&price.amountMinor>=1&&price.amountMinor<=maxAmount&&priceCurrencies.includes(price.currency));}
-export function coursePrice(course){return ['member','purchase'].includes(course?.access)&&validPrice(course.price)?course.price:null;}
+export function coursePrice(course){return isPaidCourse(course)&&validPrice(course.price)?course.price:null;}
 export function membershipPrice(state,period){const price=state.membershipPricing?.[period];return ['monthly','annual'].includes(period)&&validPrice(price)?price:null;}
 export function formatPrice(price,fallback='Price to be confirmed'){return validPrice(price)?new Intl.NumberFormat('en-CA',{style:'currency',currency:price.currency,currencyDisplay:'code'}).format(price.amountMinor/100):fallback;}
 export function formatCoursePrice(course){return ['public','free'].includes(course?.access)?'Free':formatPrice(coursePrice(course));}

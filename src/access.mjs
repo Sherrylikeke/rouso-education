@@ -1,3 +1,4 @@
+import {normalizeCourseAccess} from './data.mjs';
 /**
  * Pure access rules for the static demo. Production must enforce these rules
  * server-side. `now` is an explicit Date, epoch milliseconds, or ISO string;
@@ -42,7 +43,7 @@ function hasSubscription(user, now) {
 /**
  * Return a stable reason code for course-level access.
  * Allowed: admin, public, free, purchase, grant, subscription.
- * Denied: draft, login_required, purchase_required, subscription_required,
+ * Denied: draft, login_required, purchase_or_subscription_required,
  * unavailable (missing/unsupported course settings).
  * Purchases take precedence over grants and subscriptions in the explanation.
  */
@@ -51,14 +52,15 @@ export function getAccessReason(user, course, now) {
   if (course?.status === 'draft') return 'draft';
   if (course?.status !== 'published' || course.id == null) return 'unavailable';
 
-  if (course.access === 'public') return 'public';
-  if (!['free', 'member', 'purchase'].includes(course.access)) return 'unavailable';
+  const access=normalizeCourseAccess(course.access);
+  if (access === 'public') return 'public';
+  if (!['free', 'paid'].includes(access)) return 'unavailable';
   if (!user) return 'login_required';
-  if (course.access === 'free') return 'free';
+  if (access === 'free') return 'free';
   if (hasPurchase(user, course.id)) return 'purchase';
   if (hasGrant(user, course.id, now)) return 'grant';
-  if (course.access === 'member' && hasSubscription(user, now)) return 'subscription';
-  return course.access === 'purchase' ? 'purchase_required' : 'subscription_required';
+  if (hasSubscription(user, now)) return 'subscription';
+  return 'purchase_or_subscription_required';
 }
 
 export function canAccessCourse(user, course, now) {
